@@ -2208,3 +2208,13 @@ a {
 }
 
 
+
+/* Restore captured support-panel states through React. */
+.modal-backdrop[data-open="true"] { opacity: 1; visibility: visible; pointer-events: auto; }
+.report-form-modal[data-open="true"] { opacity: 1; visibility: visible; pointer-events: auto; transform: translate3d(0,calc(-100% + 8px),0); }
+@media only screen and (max-width:600px) {
+  .report-form-modal[data-open="true"] { transform: translate3d(0,0,0); max-height: 90dvh; overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animated { animation: none !important; transform: none !important; opacity: 1 !important; }
+}

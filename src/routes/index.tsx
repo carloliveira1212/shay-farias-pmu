@@ -1,14 +1,41 @@
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/site.css?raw";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Bio | Shay Farias" }] }),
-  staticData: { importedDocument: { html: { "lang": "pt-BR", "style": { "--inner1Vh": "8.64px", "--sbw": "15px" } as import("react").CSSProperties }, body: {  } } },
+  head: () => ({ meta: [
+    { title: "Bio | Shay Farias" },
+    { name: "description", content: "Atendimento, cursos de sobrancelhas e assessoria com Shay Farias." },
+    { property: "og:title", content: "Bio | Shay Farias" },
+    { property: "og:description", content: "Atendimento, cursos de sobrancelhas e assessoria com Shay Farias." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
+  staticData: { importedDocument: { html: { "lang": "pt-BR", "style": { "--sbw": "0px" } as import("react").CSSProperties }, body: {  } } },
   component: Index,
 });
 
 function Index() {
+  const [activeModal, setActiveModal] = useState<"terms" | "privacy" | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  const dialog = useRef<HTMLDivElement | null>(null);
+  const closeModal = () => { setActiveModal(null); trigger.current?.focus(); };
+  useEffect(() => {
+    if (!activeModal) return;
+    const panel = dialog.current;
+    panel?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setActiveModal(null); trigger.current?.focus(); }
+      if (event.key === "Tab" && panel) {
+        const controls = [...panel.querySelectorAll<HTMLElement>('a[href], button')];
+        const first = controls[0]; const last = controls.at(-1);
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [activeModal]);
   return (
     <>
       <style>{capturedCSS}</style>
@@ -17,32 +44,32 @@ function Index() {
         <ImportedSection />
       </div>
       <div className="bg-black flex relative" lang="en">
-        <div className="footer-container flex-row flex-wrap grow"><button className={"footer-pill footer-pill-secondary items-center border-current rounded-[1000px] border-none flex flex-row text-[calc(12px_*_var(--rfso,var(--bfso,1)))] not-italic font-semibold justify-center py-[4px] px-[8px] no-underline whitespace-nowrap [border-image:none] [border-width:medium] [transition:background-color_0.2s] [&:hover]:cursor-pointer"} id="report_button" type="button">
+        <div className="footer-container flex-row flex-wrap grow"><button className={"footer-pill footer-pill-secondary items-center border-current rounded-[1000px] border-none flex flex-row text-[calc(12px_*_var(--rfso,var(--bfso,1)))] not-italic font-semibold justify-center py-[4px] px-[8px] no-underline whitespace-nowrap [border-image:none] [border-width:medium] [transition:background-color_0.2s] [&:hover]:cursor-pointer"} id="report_button" type="button" aria-expanded={activeModal === "terms"} onClick={(event) => { trigger.current = event.currentTarget; setActiveModal("terms"); }}>
             Terms &amp; Support
-          </button><button className={"footer-pill footer-pill-secondary items-center border-current rounded-[1000px] border-none flex flex-row text-[calc(12px_*_var(--rfso,var(--bfso,1)))] not-italic font-semibold justify-center py-[4px] px-[8px] no-underline whitespace-nowrap [border-image:none] [border-width:medium] [transition:background-color_0.2s] [&:hover]:cursor-pointer"} id="privacy_policy_button" type="button">
+          </button><button className={"footer-pill footer-pill-secondary items-center border-current rounded-[1000px] border-none flex flex-row text-[calc(12px_*_var(--rfso,var(--bfso,1)))] not-italic font-semibold justify-center py-[4px] px-[8px] no-underline whitespace-nowrap [border-image:none] [border-width:medium] [transition:background-color_0.2s] [&:hover]:cursor-pointer"} id="privacy_policy_button" type="button" aria-expanded={activeModal === "privacy"} onClick={(event) => { trigger.current = event.currentTarget; setActiveModal("privacy"); }}>
             Privacy Policy
           </button><a className={"footer-pill footer-pill-primary items-center appearance-none border-current rounded-[1000px] border-none flex flex-row text-[calc(12px_*_var(--rfso,var(--bfso,1)))] not-italic font-semibold justify-center ml-auto py-[4px] px-[8px] relative no-underline whitespace-nowrap z-1 [border-image:none] [border-width:medium] [transition:background-color_0.2s] [&:hover]:cursor-pointer"} aria-label="Designed with Canva" href="https://www.canva.com/" target="_blank">{"\n      "}<div className="footer-pill-primary-background rounded-[1000px] overflow-hidden -z-1"><svg className="left-0 absolute right-0 top-1/2 w-full [@media(prefers-reduced-motion)]:hidden" viewBox="20 20 55 55" xmlns="http://www.w3.org/2000/svg">{"\n          "}<defs><radialGradient id="cyanSpotLarge" cx="0.5" cy="0.5" r="0.5" fx="0.8" fy="0.8" spreadMethod="pad"><stop offset="0%" stopColor="rgb(0, 196, 204)" stopOpacity="1" /><stop offset="100%" stopColor="rgb(0, 196, 204)" stopOpacity="0" /></radialGradient><radialGradient id="cyanSpot" cx="0.5" cy="0.5" r="0.5" fx="0.2" fy="0.2" spreadMethod="pad"><stop offset="0%" stopColor="rgb(0, 196, 204)" stopOpacity="0.75" /><stop offset="100%" stopColor="rgb(0, 196, 204)" stopOpacity="0" /></radialGradient><radialGradient id="purpleSpotLarge" cx="0.5" cy="0.5" r="0.5" fx="0.8" fy="0.8" spreadMethod="pad"><stop offset="0%" stopColor="rgb(125, 42, 232)" stopOpacity="1" /><stop offset="100%" stopColor="rgb(125, 42, 232)" stopOpacity="0" /></radialGradient><radialGradient id="purpleSpot" cx="0.5" cy="0.5" r="0.5" fx="0.2" fy="0.2" spreadMethod="pad"><stop offset="0%" stopColor="rgb(125, 42, 232)" stopOpacity="0.85" /><stop offset="100%" stopColor="rgb(125, 42, 232)" stopOpacity="0" /></radialGradient></defs>{"\n          "}{"\n          "}<rect x="0" y="0" width="100" height="100" fill="rgb(62.5, 119, 218)" />{"\n          "}<g className="animation-container"><g transform="rotate(25)"><g transform="rotate(0) scale(2) translate(-40, -40)"><rect x="0" y="0" width="100" height="100" fill="url(#cyanSpotLarge)" /></g><g transform="rotate(180) scale(2) translate(-40, -40)"><rect x="0" y="0" width="100" height="100" fill="url(#cyanSpotLarge)" /></g><g transform="rotate(90) scale(1.5) translate(-25, -25)"><rect x="0" y="0" width="100" height="100" fill="url(#purpleSpotLarge)" /></g><g transform="rotate(270) scale(1.5) translate(-25, -25)"><rect x="0" y="0" width="100" height="100" fill="url(#purpleSpotLarge)" /></g><g transform="rotate(0) translate(-10, -10)"><rect x="0" y="0" width="66" height="66" fill="url(#purpleSpot" /></g><g transform="rotate(180) translate(-10, -10)"><rect x="0" y="0" width="66" height="66" fill="url(#purpleSpot" /></g><g transform="rotate(90) scale(1.2) translate(-10, -10)"><rect x="0" y="0" width="66" height="66" fill="url(#cyanSpot)" /></g><g transform="rotate(270) scale(1.2) translate(-10, -10)"><rect x="0" y="0" width="66" height="66" fill="url(#cyanSpot)" /></g></g></g>{"\n        "}</svg></div>
             Designed with 
             <span className="inline-block h-[15px] ml-[5px]">{"\n        "}<svg className="h-full" viewBox="0 0 80 30" fill="none" xmlns="http://www.w3.org/2000/svg">{"\n          "}<path d="M79.444 18.096c-.136 0-.26.088-.324.272-.82 2.34-1.928 3.732-2.84 3.732-.524 0-.736-.584-.736-1.5 0-2.292 1.372-7.152 2.064-9.368.08-.268.132-.508.132-.712 0-.644-.352-.96-1.224-.96-.94 0-1.952.368-2.936 2.092-.34-1.52-1.368-2.184-2.804-2.184-1.66 0-3.264 1.068-4.584 2.8-1.32 1.732-2.872 2.3-4.04 2.02.84-2.056 1.152-3.592 1.152-4.732 0-1.788-.884-2.868-2.312-2.868-2.172 0-3.424 2.072-3.424 4.252 0 1.684.764 3.416 2.444 4.256-1.408 3.184-3.464 6.064-4.244 6.064-1.008 0-1.304-4.932-1.248-8.46.036-2.024.204-2.128.204-2.74 0-.352-.228-.592-1.144-.592-2.136 0-2.796 1.808-2.896 3.884a10.233 10.233 0 01-.368 2.332c-.892 3.184-2.732 5.6-3.932 5.6-.556 0-.708-.556-.708-1.284 0-2.292 1.284-5.156 1.284-7.6 0-1.796-.788-2.932-2.272-2.932-1.748 0-4.06 2.08-6.248 5.976.72-2.984 1.016-5.872-1.116-5.872A2.886 2.886 0 0036 9.916a.752.752 0 00-.432.728c.204 3.176-2.56 11.312-5.18 11.312-.476 0-.708-.516-.708-1.348 0-2.296 1.368-7.144 2.056-9.364.088-.288.136-.536.136-.752 0-.608-.376-.92-1.228-.92-.936 0-1.952.356-2.932 2.08-.344-1.52-1.372-2.184-2.808-2.184-2.356 0-4.988 2.492-6.144 5.74-1.548 4.336-4.668 8.524-8.868 8.524-3.812 0-5.824-3.172-5.824-8.184C4.068 8.312 9.38 2.4 13.32 2.4c1.884 0 2.784 1.2 2.784 3.04 0 2.228-1.244 3.264-1.244 4.112 0 .26.216.516.644.516 1.712 0 3.728-2.012 3.728-4.756S17.004.56 13.064.56C6.552.56 0 7.112 0 15.508c0 6.68 3.296 10.708 8.996 10.708 3.888 0 7.284-3.024 9.116-6.552.208 2.924 1.536 4.452 3.56 4.452 1.8 0 3.256-1.072 4.368-2.956.428 1.972 1.564 2.936 3.04 2.936 1.692 0 3.108-1.072 4.456-3.064-.02 1.564.336 3.036 1.692 3.036.64 0 1.404-.148 1.54-.708 1.428-5.904 4.956-10.724 6.036-10.724.32 0 .408.308.408.672 0 1.604-1.132 4.892-1.132 6.992 0 2.268.964 3.768 2.956 3.768 2.208 0 4.452-2.704 5.948-6.656.468 3.692 1.48 6.672 3.064 6.672 1.944 0 5.396-4.092 7.488-8.424.82.104 2.052.076 3.236-.76-.504 1.276-.8 2.672-.8 4.068 0 4.02 1.92 5.148 3.572 5.148 1.796 0 3.252-1.072 4.368-2.956.368 1.7 1.308 2.932 3.036 2.932 2.704 0 5.052-2.764 5.052-5.032 0-.6-.256-.964-.556-.964zM23.32 21.888c-1.092 0-1.52-1.1-1.52-2.74 0-2.848 1.948-7.604 4.008-7.604.9 0 1.24 1.06 1.24 2.356 0 2.892-1.852 7.988-3.728 7.988zm37.404-8.5c-.652-.776-.888-1.832-.888-2.772 0-1.16.424-2.14.932-2.14s.664.5.664 1.196c0 1.164-.416 2.864-.708 3.716zm8.468 8.5c-1.092 0-1.52-1.264-1.52-2.74 0-2.748 1.948-7.604 4.024-7.604.9 0 1.22 1.052 1.22 2.356 0 2.892-1.82 7.988-3.724 7.988z" fill="#fff" />{"\n        "}</svg>{"\n      "}</span>{"\n      \n    "}</a></div>
-        <div className="modal-backdrop h-full pointer-events-none invisible z-9999 [transition:opacity_0.35s,visibility_0.35s]" id="modal_backdrop" />
-        <div className="report-form-modal [box-shadow:rgba(14,19,24,0.25)_0px_2px_18px_0px,rgba(14,19,24,0.02)_0px_0px_1px_0px] box-border pointer-events-none duration-350 invisible z-10000" id="modal" role="dialog">
+        <div className="modal-backdrop h-full pointer-events-none invisible z-9999 [transition:opacity_0.35s,visibility_0.35s]" id="modal_backdrop" data-open={activeModal !== null} onClick={closeModal} />
+        <div className="report-form-modal [box-shadow:rgba(14,19,24,0.25)_0px_2px_18px_0px,rgba(14,19,24,0.02)_0px_0px_1px_0px] box-border pointer-events-none duration-350 invisible z-10000" id="modal" role="dialog" aria-labelledby="termsTitle" aria-modal="true" tabIndex={-1} data-open={activeModal === "terms"} ref={activeModal === "terms" ? dialog : null}>
           <div className="form-content outline-offset-34" aria-labelledby="termsTitle" aria-describedby="termsDesc" tabIndex={0}>
             <h2 className="text-[calc(24px_*_var(--rfso,var(--bfso,1)))] font-bold" id="termsTitle">Terms &amp; Support</h2>
             <p className="form-body text-[#0e1318b3]" id="termsDesc">This website has been created with Canva, but the content is User Content that is subject to our <a className="no-underline" href="https://www.canva.com/policies/terms-of-use/" target="_blank">Terms of Use</a>. If you see anything that breaches our <a className="no-underline" href="https://www.canva.com/policies/acceptable-use-policy/" target="_blank">acceptable use policy</a>, please report it to our content review team.</p>
-            <div className="form-buttons justify-end"><button className="tertiary-button items-center border-2 border-solid border-transparent rounded-[4px] box-border text-[#0d1216] cursor-pointer inline-flex font-normal h-[40px] justify-center leading-[1.6] m-0 max-w-full min-w-[80px] outline-offset-2 py-0 px-[6px] align-middle w-full [transition:background-color_0.2s]" id="form_close_initial" type="button">{"\n          "}<span className="inline-block text-[calc(14px_*_var(--rfso,var(--bfso,1)))] font-semibold max-w-full overflow-hidden py-0 px-[8px] text-ellipsis duration-200 whitespace-nowrap">
+            <div className="form-buttons justify-end"><button className="tertiary-button items-center border-2 border-solid border-transparent rounded-[4px] box-border text-[#0d1216] cursor-pointer inline-flex font-normal h-[40px] justify-center leading-[1.6] m-0 max-w-full min-w-[80px] outline-offset-2 py-0 px-[6px] align-middle w-full [transition:background-color_0.2s]" id="form_close_initial" type="button" onClick={closeModal}>{"\n          "}<span className="inline-block text-[calc(14px_*_var(--rfso,var(--bfso,1)))] font-semibold max-w-full overflow-hidden py-0 px-[8px] text-ellipsis duration-200 whitespace-nowrap">
                   Close
-                </span>{"\n        "}</button><button className="button items-center border-2 border-solid border-transparent rounded-[4px] box-border text-[#0e1318] cursor-pointer inline-flex font-normal h-[40px] justify-center leading-[1.6] m-0 max-w-full min-w-[80px] outline-offset-2 py-0 px-[6px] align-middle w-full [transition:background-color_0.2s]" id="form_report" type="button">{"\n          "}<span className="inline-block text-[calc(14px_*_var(--rfso,var(--bfso,1)))] font-semibold max-w-full overflow-hidden py-0 px-[8px] text-ellipsis duration-200 whitespace-nowrap">
+                </span>{"\n        "}</button><button className="button items-center border-2 border-solid border-transparent rounded-[4px] box-border text-[#0e1318] cursor-pointer inline-flex font-normal h-[40px] justify-center leading-[1.6] m-0 max-w-full min-w-[80px] outline-offset-2 py-0 px-[6px] align-middle w-full [transition:background-color_0.2s]" id="form_report" type="button" onClick={() => window.open("https://www.canva.com/help/report-content/?source=design&link=" + encodeURIComponent("https://design-suporte.my.canva.site/shayfarias-bio"), "_blank", "noopener,noreferrer")}>{"\n          "}<span className="inline-block text-[calc(14px_*_var(--rfso,var(--bfso,1)))] font-semibold max-w-full overflow-hidden py-0 px-[8px] text-ellipsis duration-200 whitespace-nowrap">
                   Report
                 </span>{"\n        "}</button></div>
           </div>
         </div>
-        <div className="report-form-modal [box-shadow:rgba(14,19,24,0.25)_0px_2px_18px_0px,rgba(14,19,24,0.02)_0px_0px_1px_0px] box-border pointer-events-none duration-350 invisible z-10000" id="privacy_policy_modal" role="dialog">
+        <div className="report-form-modal [box-shadow:rgba(14,19,24,0.25)_0px_2px_18px_0px,rgba(14,19,24,0.02)_0px_0px_1px_0px] box-border pointer-events-none duration-350 invisible z-10000" id="privacy_policy_modal" role="dialog" aria-label="Privacy Policy" aria-modal="true" tabIndex={-1} data-open={activeModal === "privacy"} ref={activeModal === "privacy" ? dialog : null}>
           <div className="form-content outline-offset-34" aria-describedby="privacyPolicyDesc">
             <p className="form-body text-[#0e1318b3]" id="privacyPolicyDesc">
               Personal data entered into this website may be collected and used according to the creator's own privacy practices. See our <a className="no-underline" href="https://www.canva.com/policies/privacy-policy/" target="_blank">Privacy Policy</a> to learn how Canva processes personal data.
             </p>
             <div className="form-buttons justify-end">
-              <button className="tertiary-button items-center border-2 border-solid border-transparent rounded-[4px] box-border text-[#0d1216] cursor-pointer inline-flex font-normal h-[40px] justify-center leading-[1.6] m-0 max-w-full min-w-[80px] outline-offset-2 py-0 px-[6px] align-middle w-full [transition:background-color_0.2s]" id="form_close_privacy_policy" type="button">
+              <button className="tertiary-button items-center border-2 border-solid border-transparent rounded-[4px] box-border text-[#0d1216] cursor-pointer inline-flex font-normal h-[40px] justify-center leading-[1.6] m-0 max-w-full min-w-[80px] outline-offset-2 py-0 px-[6px] align-middle w-full [transition:background-color_0.2s]" id="form_close_privacy_policy" type="button" onClick={closeModal}>
                 <span className="inline-block text-[calc(14px_*_var(--rfso,var(--bfso,1)))] font-semibold max-w-full overflow-hidden py-0 px-[8px] text-ellipsis duration-200 whitespace-nowrap">
                   Close
                 </span>
@@ -76,7 +103,7 @@ function ImportedSection() {
                   <div className="[width:100%] [height:100%]" style={{ opacity: "1" }} id="MnMT3jVz9BacC6mo">
                     <div className="[width:100%] [height:100%] [overflow:hidden] relative" style={{ transform: "scale(1, 1)" }} id="Rm0PbQB29yMeUlyx">
                       <div className="[width:calc(100%_*_max(1,_var(--scale-fill,_1)))] [height:calc(100%_/_min(1,_var(--scale-fill,_1)))] absolute [top:50%] [left:50%]" style={{ opacity: "1", animation: "auto ease 0s 1 normal none running none" } as CSSProperties} id="W9Aylrge04kPIlmb">
-                        <img className="[-webkit-user-drag:none] [width:100%] [height:100%] block object-cover [object-position:50%_50%]" style={{ transform: "translate(-50%, -50%) rotate(0deg)" }} src="/site-assets/5972bdd19a819984.png" loading="lazy" srcSet="/site-assets/d527d71820702436.png 563w, /site-assets/5972bdd19a819984.png 938w" sizes="(max-width: 375px) 99.87885629vw, (min-width: 375.05px) and (max-width: 480px) 99.87885629vw, (min-width: 480.05px) and (max-width: 768px) 99.87885629vw, (min-width: 768.05px) and (max-width: 1024px) 99.87885629vw, (min-width: 1024.05px) 99.87885629vw" />
+                        <img className="[-webkit-user-drag:none] [width:100%] [height:100%] block object-cover [object-position:50%_50%]" style={{ transform: "translate(-50%, -50%) rotate(0deg)" }} src="/site-assets/5972bdd19a819984.png" alt="" fetchPriority="high" width={938} height={2400} srcSet="/site-assets/d527d71820702436.png 563w, /site-assets/5972bdd19a819984.png 938w" sizes="(max-width: 375px) 99.87885629vw, (min-width: 375.05px) and (max-width: 480px) 99.87885629vw, (min-width: 480.05px) and (max-width: 768px) 99.87885629vw, (min-width: 768.05px) and (max-width: 1024px) 99.87885629vw, (min-width: 1024.05px) 99.87885629vw" />
                       </div>
                     </div>
                   </div>
