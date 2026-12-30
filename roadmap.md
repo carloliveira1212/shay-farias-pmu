@@ -7,6 +7,6 @@
 - [ ] Criar páginas de início, serviços, cursos, galeria, sobre, loja, contato e privacidade.
 - [ ] Aplicar identidade dourado, nude, off-white e marrom; navegação móvel e tema escuro.
 - [ ] Implementar carrinho com envio do pedido pelo WhatsApp e testes.
-- [ ] Preparar fotos reais, seguidores, avaliações e conteúdo editável sem inventar informações.
+- [ ] Preparar fotos reais do Instagram (solicitado pela cliente), seguidores, avaliações e conteúdo editável sem inventar informações.
 - [ ] Aplicar títulos, dados estruturados, sitemap e robots; conferir celular e desktop.
 - [ ] Formulário de e-mail: depende do endereço e serviço de entrega autorizado.
