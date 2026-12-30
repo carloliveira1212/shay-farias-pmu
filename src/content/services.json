@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sobrancelhas",
+    "name": "Sobrancelhas",
+    "description": "Design pensado para o seu rosto.",
+    "details": "Design e micropigmentação de sobrancelhas em Messejana, Fortaleza. Conheça as opções de atendimento com Shay Farias.",
+    "number": "01"
+  },
+  {
+    "id": "labios",
+    "name": "Lábios",
+    "description": "Atendimento dedicado à beleza dos lábios.",
+    "details": "Converse com a Shay sobre o atendimento para lábios e tire suas dúvidas antes de agendar.",
+    "number": "02"
+  },
+  {
+    "id": "pele",
+    "name": "Pele",
+    "description": "Cuidado para a sua pele no studio.",
+    "details": "Saiba mais sobre o atendimento para pele no studio Shay Farias, em Messejana.",
+    "number": "03"
+  }
+]

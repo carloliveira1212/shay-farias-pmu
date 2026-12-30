@@ -1,0 +1,346 @@
+[
+  {
+    "kind": "source",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "route": "/",
+    "control": "entrance",
+    "status": "pass",
+    "scroll": 0,
+    "screenshot": "source-1280-top.png",
+    "geometry": {
+      "x": 380.09375,
+      "y": 686.4375,
+      "width": 482.34375,
+      "height": 95
+    }
+  },
+  {
+    "kind": "source",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "route": "/",
+    "control": "Atendimento",
+    "expected": "https://wa.link/i57rhp",
+    "observed": "https://wa.link/i57rhp",
+    "status": "pass",
+    "scroll": 600,
+    "screenshot": "source-1280-section0.png"
+  },
+  {
+    "kind": "source",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "route": "/",
+    "control": "Curso Design de sobrancelhas",
+    "expected": "https://wa.link/eff3y6",
+    "observed": "https://wa.link/eff3y6",
+    "status": "pass",
+    "scroll": 1200,
+    "screenshot": "source-1280-section1.png"
+  },
+  {
+    "kind": "source",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "route": "/",
+    "control": "Curso Micropigmenta\u00e7\u00e3o de sobrancelhas",
+    "expected": "https://wa.link/11h0em",
+    "observed": "https://wa.link/11h0em",
+    "status": "pass",
+    "scroll": 1490,
+    "screenshot": "source-1280-section2.png"
+  },
+  {
+    "kind": "source",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "route": "/",
+    "control": "ASSESSORIA",
+    "expected": "https://wa.link/75ql7y",
+    "observed": "https://wa.link/75ql7y",
+    "status": "pass",
+    "scroll": 1490,
+    "screenshot": "source-1280-section3.png"
+  },
+  {
+    "kind": "source",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "route": "/",
+    "control": "Terms, Report, Privacy, Close",
+    "status": "pass",
+    "reportDestination": "https://www.canva.com/help/report-content/?source=design&link=https%3A%2F%2Fdesign-suporte.my.canva.site%2Fshayfarias-bio",
+    "screenshot": "source-1280-terms.png"
+  },
+  {
+    "kind": "source",
+    "viewport": [
+      390,
+      844
+    ],
+    "route": "/",
+    "control": "entrance",
+    "status": "pass",
+    "scroll": 0,
+    "screenshot": "source-390-top.png",
+    "geometry": {
+      "x": 115.921875,
+      "y": 208.453125,
+      "width": 146.90625,
+      "height": 29
+    }
+  },
+  {
+    "kind": "source",
+    "viewport": [
+      390,
+      844
+    ],
+    "route": "/",
+    "control": "Atendimento",
+    "expected": "https://wa.link/i57rhp",
+    "observed": "https://wa.link/i57rhp",
+    "status": "pass",
+    "scroll": 183,
+    "screenshot": "source-390-section0.png"
+  },
+  {
+    "kind": "source",
+    "viewport": [
+      390,
+      844
+    ],
+    "route": "/",
+    "control": "Curso Design de sobrancelhas",
+    "expected": "https://wa.link/eff3y6",
+    "observed": "https://wa.link/eff3y6",
+    "status": "pass",
+    "scroll": 183,
+    "screenshot": "source-390-section1.png"
+  },
+  {
+    "kind": "source",
+    "viewport": [
+      390,
+      844
+    ],
+    "route": "/",
+    "control": "Curso Micropigmenta\u00e7\u00e3o de sobrancelhas",
+    "expected": "https://wa.link/11h0em",
+    "observed": "https://wa.link/11h0em",
+    "status": "pass",
+    "scroll": 183,
+    "screenshot": "source-390-section2.png"
+  },
+  {
+    "kind": "source",
+    "viewport": [
+      390,
+      844
+    ],
+    "route": "/",
+    "control": "ASSESSORIA",
+    "expected": "https://wa.link/75ql7y",
+    "observed": "https://wa.link/75ql7y",
+    "status": "pass",
+    "scroll": 183,
+    "screenshot": "source-390-section3.png"
+  },
+  {
+    "kind": "source",
+    "viewport": [
+      390,
+      844
+    ],
+    "route": "/",
+    "control": "Terms, Report, Privacy, Close",
+    "status": "pass",
+    "reportDestination": "https://www.canva.com/help/report-content/?source=design&link=https%3A%2F%2Fdesign-suporte.my.canva.site%2Fshayfarias-bio",
+    "screenshot": "source-390-terms.png"
+  },
+  {
+    "kind": "preview",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "route": "/",
+    "control": "entrance",
+    "status": "pass",
+    "scroll": 0,
+    "screenshot": "preview-1280-top.png",
+    "geometry": {
+      "x": 380.09375,
+      "y": 686.4375,
+      "width": 482.34375,
+      "height": 95
+    }
+  },
+  {
+    "kind": "preview",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "route": "/",
+    "control": "Atendimento",
+    "expected": "https://wa.link/i57rhp",
+    "observed": "https://wa.link/i57rhp",
+    "status": "pass",
+    "scroll": 600,
+    "screenshot": "preview-1280-section0.png"
+  },
+  {
+    "kind": "preview",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "route": "/",
+    "control": "Curso Design de sobrancelhas",
+    "expected": "https://wa.link/eff3y6",
+    "observed": "https://wa.link/eff3y6",
+    "status": "pass",
+    "scroll": 1200,
+    "screenshot": "preview-1280-section1.png"
+  },
+  {
+    "kind": "preview",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "route": "/",
+    "control": "Curso Micropigmenta\u00e7\u00e3o de sobrancelhas",
+    "expected": "https://wa.link/11h0em",
+    "observed": "https://wa.link/11h0em",
+    "status": "pass",
+    "scroll": 1490,
+    "screenshot": "preview-1280-section2.png"
+  },
+  {
+    "kind": "preview",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "route": "/",
+    "control": "ASSESSORIA",
+    "expected": "https://wa.link/75ql7y",
+    "observed": "https://wa.link/75ql7y",
+    "status": "pass",
+    "scroll": 1490,
+    "screenshot": "preview-1280-section3.png"
+  },
+  {
+    "kind": "preview",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "route": "/",
+    "control": "Terms, Report, Privacy, Close, Escape and focus return",
+    "status": "pass",
+    "reportDestination": "https://www.canva.com/help/report-content/?source=design&link=https%3A%2F%2Fdesign-suporte.my.canva.site%2Fshayfarias-bio",
+    "screenshot": "preview-1280-terms.png"
+  },
+  {
+    "kind": "preview",
+    "viewport": [
+      390,
+      844
+    ],
+    "route": "/",
+    "control": "entrance",
+    "status": "pass",
+    "scroll": 0,
+    "screenshot": "preview-390-top.png",
+    "geometry": {
+      "x": 115.921875,
+      "y": 208.453125,
+      "width": 146.90625,
+      "height": 29
+    }
+  },
+  {
+    "kind": "preview",
+    "viewport": [
+      390,
+      844
+    ],
+    "route": "/",
+    "control": "Atendimento",
+    "expected": "https://wa.link/i57rhp",
+    "observed": "https://wa.link/i57rhp",
+    "status": "pass",
+    "scroll": 183,
+    "screenshot": "preview-390-section0.png"
+  },
+  {
+    "kind": "preview",
+    "viewport": [
+      390,
+      844
+    ],
+    "route": "/",
+    "control": "Curso Design de sobrancelhas",
+    "expected": "https://wa.link/eff3y6",
+    "observed": "https://wa.link/eff3y6",
+    "status": "pass",
+    "scroll": 183,
+    "screenshot": "preview-390-section1.png"
+  },
+  {
+    "kind": "preview",
+    "viewport": [
+      390,
+      844
+    ],
+    "route": "/",
+    "control": "Curso Micropigmenta\u00e7\u00e3o de sobrancelhas",
+    "expected": "https://wa.link/11h0em",
+    "observed": "https://wa.link/11h0em",
+    "status": "pass",
+    "scroll": 183,
+    "screenshot": "preview-390-section2.png"
+  },
+  {
+    "kind": "preview",
+    "viewport": [
+      390,
+      844
+    ],
+    "route": "/",
+    "control": "ASSESSORIA",
+    "expected": "https://wa.link/75ql7y",
+    "observed": "https://wa.link/75ql7y",
+    "status": "pass",
+    "scroll": 183,
+    "screenshot": "preview-390-section3.png"
+  },
+  {
+    "kind": "preview",
+    "viewport": [
+      390,
+      844
+    ],
+    "route": "/",
+    "control": "Terms, Report, Privacy, Close, Escape and focus return",
+    "status": "pass",
+    "reportDestination": "https://www.canva.com/help/report-content/?source=design&link=https%3A%2F%2Fdesign-suporte.my.canva.site%2Fshayfarias-bio",
+    "screenshot": "preview-390-terms.png"
+  }
+]
