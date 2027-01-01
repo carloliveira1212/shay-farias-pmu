@@ -31,3 +31,8 @@ use the editor.
 
 ## Imported website
 - Keep imported page markup and interactions in its route file, with captured CSS and assets separate, to preserve source fidelity.
+
+## Official website
+- Keep business, services, courses, products, team, testimonials and gallery content in src/content JSON files; missing or unauthorized data must remain hidden. This supports client updates without invented claims.
+- Use the shared SiteShell in the root for navigation and the client-only cart; keep catalog ordering frontend-only with confirmation over WhatsApp, as the client requires.
+- Public content routes are explicitly prerendered and define their own head metadata; canonical origins and sitemaps wait for a confirmed public domain.
