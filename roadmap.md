@@ -10,3 +10,6 @@
 - [ ] Preparar fotos reais do Instagram (solicitado pela cliente), seguidores, avaliações e conteúdo editável sem inventar informações.
 - [ ] Aplicar títulos, dados estruturados, sitemap e robots; conferir celular e desktop.
 - [ ] Formulário de e-mail: depende do endereço e serviço de entrega autorizado.
+- [ ] Consultar catálogo público do WhatsApp e importar somente itens verificáveis.
+- [ ] Incluir a seleção de fotos autorizadas das clientes modelos do Instagram.
+- [ ] Sitemap: aguarda endereço web oficial, não o endereço físico.
